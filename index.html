@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Feast | Premium Dining</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Admin Link Style */
+        .admin-nav-link {
+            color: #c5a059 !important; /* Gold color for distinction */
+            font-weight: 600;
+            border: 1px solid #c5a059;
+            padding: 5px 12px;
+            border-radius: 4px;
+            margin-left: 10px;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+        .admin-nav-link:hover {
+            background: #c5a059;
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">Royal<span>Feast</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#booking">Book Table</a></li>
+            <li><a href="admin.html" class="admin-nav-link"><i class="fas fa-user-shield"></i> Admin</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <button id="loginBtn" class="login-btn" onclick="openAuth('login')">Login</button>
+            <button id="signupBtn" class="signup-btn" onclick="openAuth('signup')">Sign Up</button>
+            <button id="logoutBtn" class="login-btn" style="display: none;" onclick="handleLogout()">Logout</button>
+            
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Exquisite Dining Experience</h1>
+            <p>Where every flavor tells a story.</p>
+            <a href="#menu" class="btn">Explore Menu</a>
+        </div>
+    </header>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Chef's Recommendations</h2>
+        
+        <div class="menu-container" id="menuDisplay">
+            <p style="text-align: center; width: 100%; color: #888;">Loading delicious menu...</p>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="booking-container">
+            <h2>Make a Reservation</h2>
+            <form id="reservationForm">
+                <div class="input-group">
+                    <input type="text" id="custName" placeholder="Your Name" required>
+                    <input type="email" id="custEmail" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="date" id="bookDate" required>
+                    <input type="time" id="bookTime" required>
+                </div>
+                <select id="guests">
+                    <option value="1">1 Person</option>
+                    <option value="2">2 Persons</option>
+                    <option value="4">4 Persons</option>
+                    <option value="6">6+ Persons</option>
+                </select>
+                <button type="submit" class="submit-btn">Confirm Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Login</h2>
+            <form id="authForm">
+                <div class="modal-inputs">
+                    <input type="email" id="authEmail" placeholder="Email Address" required>
+                    <input type="password" id="authPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" id="authSubmitBtn" class="submit-btn">Login</button>
+            </form>
+
+            <div style="margin: 15px 0; border-top: 1px solid #eee; padding-top: 15px;">
+                <p style="color: #666; font-size: 14px; margin-bottom: 10px;">OR</p>
+                <button type="button" onclick="loginWithGoogle()" class="submit-btn" style="background: white; color: #444; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18px">
+                    Continue with Google
+                </button>
+            </div>
+
+            <p id="toggleText">Don't have an account? <span onclick="toggleAuth()" style="color: #c5a059; cursor: pointer; text-decoration: underline;">Sign Up</span></p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    
+    <script src="index.js"></script>
+</body>
+</html>

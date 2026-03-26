@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Feast | Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+    <div id="adminLoginOverlay" class="login-overlay">
+        <div class="login-box">
+            <div class="admin-logo">Royal<span>Admin</span></div>
+            <h2>Restricted Access</h2>
+            <p>Please enter the administrator password to manage reservations.</p>
+            <input type="password" id="adminPassInput" placeholder="Password">
+            <button onclick="checkAdminPassword()" class="unlock-btn">Unlock Dashboard</button>
+            <div id="loginError" class="error-msg">Incorrect Password! Try again.</div>
+        </div>
+    </div>
+
+    <div id="mainDashboard" style="display: none;">
+        <nav class="admin-navbar">
+            <div class="nav-content">
+                <a href="#" class="admin-logo">Royal<span>Admin</span></a>
+                <a href="index.html" class="back-btn">View Website</a>
+            </div>
+        </nav>
+
+        <div class="admin-content">
+            <div class="header-flex">
+                <h2 class="page-title">Management Dashboard</h2>
+                <div class="stat-badge">
+                    <span>Live Bookings:</span>
+                    <strong id="bookingCount">0</strong>
+                </div>
+            </div>
+
+            <div class="card" style="background: white; padding: 25px; margin-bottom: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+                <h3 style="margin-bottom: 15px; font-family: 'Playfair Display', serif;">Add New Dish to Menu</h3>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="text" id="itemName" placeholder="Dish Name (e.g. Special Karahi)" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px; outline: none;">
+                    <input type="text" id="itemPrice" placeholder="Price (Rs. 1200)" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px; outline: none;">
+                    <input type="text" id="itemImg" placeholder="Image URL Link" style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 5px; outline: none;">
+                    <button onclick="addNewProduct()" class="unlock-btn" style="width: 150px; margin: 0; height: 45px;">Add Product</button>
+                </div>
+                <p style="font-size: 11px; color: #888; margin-top: 10px;">* Note: Image URL ke liye aap kisi bhi photo ka online link yahan paste karein.</p>
+            </div>
+
+            <div class="header-flex" style="margin-top: 40px;">
+                <h2 class="page-title" style="font-size: 1.2rem;">Live Menu Items</h2>
+            </div>
+            <div id="adminMenuDisplay" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; margin-bottom: 40px;">
+                <p style="color: #888;">Loading menu...</p>
+            </div>
+
+            <div class="header-flex" style="margin-top: 40px;">
+                <h2 class="page-title" style="font-size: 1.2rem;">Customer Bookings</h2>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Customer Name & Email</th>
+                            <th>Date & Time</th>
+                            <th>Guests</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
